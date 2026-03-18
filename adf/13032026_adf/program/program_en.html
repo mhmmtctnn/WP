@@ -1,0 +1,1184 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Antalya Diplomacy Forum Schedule</title>
+    <link href="https://antalyadf.org/program/style.css?v999" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+
+</head>
+
+<style>body{background-color:white !important;} .modal {background-color: rgb(174 145 67 / 90%); } </style><body>
+    <style>
+        .responder {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .dashed-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+            .dashed-list li::before {
+                content: "❖ ";
+                margin-right: 5px;
+                font-weight: 700;
+            }
+
+        .sponsor-logoses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .logos-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 15px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <div class="container">
+
+        <div class="schedule-container">
+            <div class="filters">
+                <div class="search-box">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" id="searchInput" placeholder="Search Events">
+                </div>
+                <div class="filter-box">
+                    <span class="material-icons-round">calendar_today</span>
+                    <select id="dateFilter">
+                        <option value="all">All Dates</option>
+                    </select>
+                </div>
+                <div class="filter-box">
+                    <span class="material-icons-round">room</span>
+                    <select id="locationFilter">
+                        <option value="all">All Locations</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="schedule-table">
+                <div class="table-header">
+                    <div class="header-cell" data-column="date">
+                        <span class="material-icons-round">event</span> Date
+                        <span class="material-icons-round sort-icon">arrow_upward</span>
+                    </div>
+                    <div class="header-cell" data-column="event">
+                        <span class="material-icons-round">calendar_month</span> Event
+                        <span class="material-icons-round sort-icon">arrow_upward</span>
+                    </div>
+                    <div class="header-cell" data-column="location">
+                        <span class="material-icons-round">location_on</span> Location
+                        <span class="material-icons-round sort-icon">arrow_upward</span>
+                    </div>
+                </div>
+                <div id="eventsList">
+                    <!-- Events will be added here via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Detail Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal material-icons-round">close</span>
+            </div>
+            <div class="modal-body">
+                <div class="event-detail-header">
+                    <div class="event-status">
+                        <span id="modalStatusBadge" class="status-badge"></span>
+                    </div>
+                    <h2 id="modalTitle" class="event-title"></h2>
+                    <div class="event-datetime">
+                        <span class="material-icons-round">event</span>
+                        <span id="modalDate"></span>
+                        <span class="material-icons-round">schedule</span>
+                        <span id="modalTime"></span>
+                        <span class="material-icons-round">location_on</span>
+                        <span id="modalLocation"></span>
+                    </div>
+                    
+                </div>
+                <div class="event-detail-content">
+                    <div class="detail-section">
+                        
+                        <p id="modalDescription"></p>
+                    </div>
+                    <div class="detail-section">
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="participants">
+                                    <span class="material-icons-round">people</span>
+                                    <div class="info-content">
+                                        <h4>Participants</h4>
+                                        <p id="modalParticipants">All Forum Participants</p>
+                                    </div>
+                                </div>
+                                <div class="responder" id="responder">
+                                    <span class="material-icons-round">people</span>
+                                    <div class="info-content">
+                                        <h4>RESPONDER FROM THE FLOOR</h4>
+                                        <p id="modalResponder">All Forum Participants</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="languages">
+                                    <span class="material-icons-round">translate</span>
+                                    <div class="info-content">
+                                        <h4>Languages</h4>
+                                        <p id="modalLanguages">English, Turkish</p>
+                                    </div>
+                                </div>
+                                <div class="mods">
+                                    <span class="material-icons-round">people</span>
+                                    <div class="info-content">
+                                        <h4>Moderator</h4>
+                                        <p id="modalModerators"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row mt-15" id="sponsor-out">
+                            <div class="info-item">
+                                <div class="info-content">
+                                    <h4>Partners</h4>
+                                    <div class="sponsor-logoses" id="modalSponsors">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample event data for 3 days
+        const events = [
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Nuclear Escalation: A Re-emerging Threat?",
+    "location": "ANTALYA",
+    "description": "The New Strategic Arms Reduction Treaty (New START), the last remaining strategic arms control instrument will expire in February 2026. Its successor/s will be defined, if at all possible, by the currently emerging expectations: nuclear ambitions are on the rise and challenges to the global non-proliferation regime are high. The sunset clause of the Joint Comprehensive Plan of Action (JCPOA) and the 2026 NPT Review Conference are approaching, with many critical issues to be addressed. Nuclear deterrence has been credible so far; maintaining this and the “nuclear taboo” managing escalation, and reinstating strategic stability are the challenging tasks ahead.",
+    "languages": "English",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/1-c29cd227-e088-43d1-9687-d85b1546fb93-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/1-01107cb0-206b-4a56-bc11-196d938bbac9-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Robert Floyd - Executive Secretary, Comprehensive Nuclear Test Ban Treaty Organization (CTBTO)|Mustafa Kibaroğlu - Prof. Dr, Minister Plenipotentiary, Ministry Of Foreign Affairs, Republic of Türkiye",
+    "mods": "Martin Sklenar - Distinguished Fellow, GLOBSEC & Former Minister of Defence, Slovak Republic"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 LEADERS' PANEL / Search for Partnerships in the Era of Multi-polarization",
+    "location": "AMPHI",
+    "description": "From trade wars to new security partnerships, the traditional definitions of the East-West and the North-South divide have now blurred against a backdrop of ongoing military conflicts across the globe. Current military alliances need to incorporate non-military elements into their strategies while simultaneously strengthening their military capabilities. Nations’ economic and trade interests also drive them to form additional partnerships outside their current alliances. This panel explores the search for new partnerships in the era of multi-polarization, aiming to deepen understanding of current challenges in order to uncover opportunities for cooperation in a fragmented international system.\r\n ",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Cevdet Yılmaz - Vice President, Republic of Türkiye|Jakov Milatović - President, Montenegro|Dorin Recean - Prime Minister, Republic of Moldova|Irakli Kobakhidze - Prime Minister, Georgia|Rosen Zhelyazkov - Prime Minister, Republic of Bulgaria|Kolinda Grabar Kitarovic - Former President,Republic of Croatia",
+    "mods": "Mevlüt Çavuşoğlu - Member of Parliament for Antalya, Head of the Turkish Delegation to NATO PA, Former Minister of Foreign Affairs"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "11:00",
+    "event": "#ADF2025 ROUND / Parliamentary Diplomacy in Global Governance",
+    "location": "ROUND",
+    "description": "Parliamentary diplomacy provides a unique platform in international relations, bridging domestic politics and foreign policy. Parliaments embody the national will, guide foreign policy, and reflect societal sensitivities, enhancing democratic systems and projecting soft power while addressing critical issues with hard power when needed. By engaging in dialogue with international counterparts, parliaments contribute to the development of effective solutions and long-term cooperation, aligning national policies with broader global interests. In a turbulent world, this panel explores the significance of parliamentary diplomacy in addressing global challenges, promoting peace-building, crisis management, and democracy.",
+    "languages": "English,Spanish",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Fuat Oktay - Chairperson of the Committee on Foreign Affairs of TGNA and Deputy of Ankara, First Term Vice President of Türkiye|Rolando González Patricio - President, Latin American and Caribbean Parliament (Parlatino)|Ramil Hasan - Member of Parliament of the Republic of Azerbaijan, Former Secretary General of the OTS, Ambassador, Republic of Azerbaijan|Ahliman Amiraslanov - Member of the Milli Majlis,  President of the Azerbaijan Türkiye Interparliamentary Friendship Group, Republic of Azerbaijan|Asaf Hajiyev - Secretary General, PABSEC",
+    "mods": ""
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "11:00",
+    "event": "#ADF2025 TALKS: Vjosa Osmani-Sadriu - President, Republic of Kosovo",
+    "location": "PATARA",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Vjosa Osmani Sadriu - President, Republic of Kosovo",
+    "mods": "Andrew Hopkins - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / Connectivity, Digitalization and Development",
+    "location": "360",
+    "description": "Connectivity has long been a driver of economic growth, stability, and geopolitical influence. As global trade routes evolve amidst shifting global dynamics, large-scale infrastructure initiatives are reshaping connectivity and redefining economic, political and security landscapes. However, the realization of full potential of these initiatives requires overcoming regulatory and technical barriers, fostering multilateral cooperation, and securing necessary investments. This panel examines how connectivity and digitalization influence regional stability and development in a fragmented world.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": "Samuel Vesterbye - Managing Director, European Neighbourhood Council (ENC)",
+    "speakers": "Binali Yıldırım - Chairman, Council of Elders of the Organization of Turkic States|Hojamyrat Geldimyradov - Deputy President of the Council of Ministers, Turkmenistan|Péter Szijjártó - Minister of Foreign Affairs and Trade, Hungary|Lazăr Comănescu - Secretary General, Organization of the Black Sea EconomIc CooperatIon (BSEC)",
+    "mods": "Enda Brady - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 LEADERS' PANEL / Reclaiming Diplomacy in a Fragmented World",
+    "location": "AMPHI",
+    "description": "Geopolitical rifts, deepening economic inequalities, escalating violence against civilians, and rising intolerance towards divergent perspectives have profoundly challenged global stability. In an era of heightened instability and unpredictability, marked by complex challenges and multiple crises, traditional diplomatic frameworks struggle to address pressing challenges, from geopolitical tension and socio-economic disparities to migration, climate crisis, and broader uncertainties. This panel examines how diplomacy can be redefined to navigate these complexities, foster dialogue and restore cooperation in a fragmented world.",
+    "languages": "French,English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Julius Maada Bio - President, Republic of Sierra Leone|Philemon Yang - President of the United Nations General Assembly|Borut Pahor - Former President, Republic of Slovenia",
+    "mods": "Andrea Sanke - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / Geostrategic Dynamics in Asia-Pacific",
+    "location": "ANTALYA",
+    "description": "This panel explores the evolving geostrategic landscape of the Asia-Pacific region, focusing on great power rivalries, shifting alliances, and the region's role in global stability. It examines the impact of non-traditional security threats, economic interdependencies, and emerging technologies on regional dynamics. As geopolitical distinctions blur and competition intensifies, the discussion provides insights into how states navigate strategic cooperation and rivalry in a fragmented world. By analyzing key security challenges, this panel aims to foster a deeper understanding of Asia-Pacific’s influence on global peace and diplomacy.",
+    "languages": "English",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/49-69626c75-b4a1-41c4-a06c-14bd2b58334a-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/49-3e41e3fc-271c-42e4-b299-3aea9d26eca6-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Abdulla Khaleel - Minister of Foreign Affairs, Republic of Maldives|Atsushi Sunami - President, Sasakawa Peace Foundation|Jagannath Panda - Head of SCSA-IPA and Executive Editor of ISDP",
+    "mods": "Reagan Desvignes - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "12:00",
+    "event": "#ADF2025 TALKS: Ersin Tatar - President, Turkish Republic of Northern Cyprus",
+    "location": "PATARA",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Ersin Tatar - President, Turkish Republic of Northern Cyprus",
+    "mods": "Yusuf Erim - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "13:45",
+    "event": "#ADF2025 PANEL / Peace in the Middle East: Time for Two-State Solution ",
+    "location": "ANTALYA",
+    "description": "The Israeli-Palestinian conflict remains a central issue in the region, with Israeli unilateral actions violating  international law and agreements between the two Parties. With the war in Gaza and escalation in West Bank together with geopolitical shifts reshaping the Middle East, urgency for the implementation of the two-State solution has never been greater. This panel examines the current dynamics of change in the region and the international efforts to secure Palestine’s rightful claim to statehood. In a fragmented world, achieving a just and lasting peace requires renewed commitment to a viable and sovereign Palestinian state.",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Ahmed Aboul Gheit - Secretary-General, League of Arab States|Philippe Lazzarini - Commissioner General , United Nations Relief and Works Agency for Palestine Refugees in the Near East (UNRWA)|Omar Awadala - Vice Foreign Minister, State of Palestine|Sigrid Kaag - Senior Humanitarian and Reconstruction Coordinator for Gaza and Special Coordinator for the Middle East Peace Process ad interim, UN|Zhai Jun - Special Envoy of the Chinese Government on the Middle East Issue|Faizal Dawjee - Communications Advisor",
+    "mods": "Kadir Üstün - Executive Director, SETA Washington DC"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "14:00",
+    "event": "#ADF2025 PANEL / Horn of Africa: Risks and Opportunities ",
+    "location": "PATARA",
+    "description": "The Horn of Africa lies at the nexus of critical global and regional dynamics. Its strategic location along major maritime routes, vast natural resources, and growing populations present opportunities for development and cooperation. However, the region also grapples with complex challenges, including political instability, terrorism and conflict which compound its vulnerabilities. This panel explores the region’s dynamics, focusing on conflict resolution, regional integration, and Türkiye’s role as a mediator. It examines the impact of regional institutions and the potential for leveraging human capital to achieve sustainable development and stability.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": "Tunç Demirtaş - Author, SETA",
+    "speakers": "Musalia Wycliffe Mudavadi - Prime Cabinet Secretary, Cabinet Secretary for Foreign and Diaspora Affairs, Republic of Kenya|Burhanettin Duran - Deputy Minister of Foreign Affairs, Republic of Türkiye|Ali Mohamed Omar - State Minister for Foreign Affairs and International Cooperation, Federal Republic of Somalia|Workneh Gebeyehu - Executive Secretary, Intergovernmental Authority on Development (IGAD)|Carl Skau - Deputy Executive Director and Chief Operating Officer, United Nations World Food Programme (WFP)",
+    "mods": "Brenda Czeda - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "15:00",
+    "event": "OFFICIAL OPENING",
+    "location": "PLENARY",
+    "description": null,
+    "languages": "English,French,Arabic,Spanish,Russian",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "",
+    "mods": "Ali Aslan - Master of Ceremony"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "16:30",
+    "event": "#ADF2025 PANEL / Reflections from Gaza Contact Group on the Future of Gaza/Palestine ",
+    "location": "PLENARY",
+    "description": "The ongoing war in Gaza and the broader Palestinian-Israeli conflict remain at the heart of regional and international security debates. The Contact Group on Gaza, tasked by the Organization of Islamic Cooperation   and the Arab League Extraordinary Joint Summit has emerged as a critical platform for diplomatic engagement. Through high-level meetings, the Contact Group has advocated for ceasefire, urgent humanitarian relief, the recognition of Palestinian statehood and implementation of two State-Solution, and accountability mechanisms to address violations of international law. This panel assesses the diplomatic initiatives undertaken by the   Contact Group on Gaza, examining their effectiveness and the obstacles encountered in a fragmented world.",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Hakan Fidan - Minister of Foreign Affairs, Republic of Türkiye|Mohammad Mustafa - Prime Minister and Minister of Foreign Affairs and Expatriates, State of Palestine|Ayman Safadi - Deputy Prime Minister, Minister of Foreign Affairs and Expatriates, the Hashemite Kingdom of Jordan|Abdullatif bin Rashid Al Zayani - Minister of Foreign Affairs, Kingdom of Bahrain|Badr Abdelatty - Minister of Foreign Affairs, Emigration, and Egyptian Expatriates, Arab Republic of Egypt|Sugiono - Minister for Foreign Affairs, Republic of Indonesia",
+    "mods": ""
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "16:30",
+    "event": "#ADF2025 PANEL / Rethinking Global Cooperation Against Terrorism",
+    "location": "ANTALYA",
+    "description": "Terrorism is a highly dynamic threat, constantly evolving due to factors such as uncertainties within the international system, the weakening of central authorities in certain regions, and advancing technologies. This panel explores whether redefining international cooperation can lead to a more effective counterterrorism strategy at both national and international levels. It examines this challenge in a period of rapid change, as discussions on the emergence of a new wave of terrorism intensify.",
+    "languages": "English,French,Arabic",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/98-5496278e-3f43-4eea-b6ff-f7fa4feb89bf-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/98-76f5fa6e-b201-43d5-9cb9-08da7d5e27f2-Sponsor.jpg",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/98-02b04538-5f1a-483e-8aff-e91010f7637b-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Abdoulaye Sabre Fadoul - Minister of State, Minister of Foreign Affairs, African Integration, and Chadians Abroad, Republic of Chad|Shaya Mohsin Al-Zindani - Minister of Foreign Affairs and Expatriates, Republic of Yemen|Alex Peter Schmid - Distinguished Fellow, International Centre for Counter-Terrorism (ICCT)|Serhat Erkmen - Senior Advisor, TERAM",
+    "mods": "Steven Hill - Executive Secretary, The International Institute for Justice and the Rule of Law"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "16:45",
+    "event": "#ADF2025 TALKS: Prabowo Subianto - President, Republic of Indonesia",
+    "location": "THEATER",
+    "description": null,
+    "languages": "",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Prabowo Subianto - President, Republic of Indonesia",
+    "mods": "Auskar Surbakti - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "17:00",
+    "event": "#ADF2025 ROUND / Silent Super Power: Reflections of Science and AI Technology in International Relations",
+    "location": "ROUND",
+    "description": "Science and technology, including AI are reshaping international relations, changing the very character of diplomacy, global governance, and international negotiations. These advancements play a crucial role in addressing and creating global challenges simultaneously. This panel seeks innovative, forward-looking and integrated solutions on how scientific and technological developments especially AI technologies can be utilized in diplomacy for the benefit all humankind in a fragmented world.",
+    "languages": "English",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/95-636b2abe-40a0-440d-bd35-f554090b09ba-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/95-d5045c26-d789-4f21-8d43-6cc8fd4fe412-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Erol Özvar - President, Council of Higher Education|Tayfun Acarer - Chairman, Turkish Informatics Association|Erman Akıllı - Professor, Ankara Hacı Bayram Veli University|Deodat Maharaj - Managing Director, United Nations Technology Bank for the Least Developed Countries|Anicia Peters - CEO, National Commission on Research, Science and Technology, Namibia|Tanel Sepp - Director General, Department of Digital and Cyber Diplomacy, Ministry of Foreign  Affairs of the Republic of Estonia|Erdem Erkul - Chairperson of the Digital Technologies Business Council, Foreign Economic Relations Board (DEIK)",
+    "mods": "Héctor Cárdenas - President, Mexican Council on Foreign Relations (COMEXI)"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "17:00",
+    "event": "#ADF2025 PANEL / Effective Mediation: Looking to the Future in Conflict Resolution",
+    "location": "PATARA",
+    "description": "In an increasingly fragmented world, the rising complexity of global conflicts underscores the importance of effective mediation in enhancing the impact, sustainability, and success of peace initiatives. Looking to the future in conflict resolution, this panel explores strategies for effective mediation, emphasizing innovative methods to overcome barriers in international peace efforts. By examining global trends and proposing concrete solutions, the discussion highlights mediation as an effective tool for resolving conflicts and securing lasting peace.",
+    "languages": "English,French",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Ignazio Cassis - Head of the Federal Department of Foreign Affairs, Swiss Confederation|Téte António - Minister of Foreign Affairs, Republic of Angola|Andreas Motzfeldt Kravik - State Secretary for Minister of Foreign Affairs, Kingdom of Norway|Rosemary Dicarlo - Under Secretary General for Political and Peacebuilding Affairs, United Nations|Timur Söylemez - Ambassador, Director General of International Mediation, Ministry of Foreign Affairs of the Republic of Türkiye",
+    "mods": "Janne Taalas - Chief Executive Officer, Martti Ahtisaari Peace Foundation (CMI)"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "17:45",
+    "event": "#ADF2025 PANEL / Protectionism: The End of Globalization?",
+    "location": "360",
+    "description": "The rise of protectionist policies are raising doubts about the future of globalization. Trade barriers, tariffs, and nationalistic economic measures are reshaping international trade, with significant effects on global supply chains, economic stability, and political relations. This panel examines the dynamics of change in protectionism and its impact on the social, political, and economic aspects of globalization, addressing the challenges to international cooperation, multilateral trade frameworks, and the evolving global economy.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Mehmet Şimşek - Minister of Treasury and Finance, Republic of Türkiye|Jeffrey Sachs - President, UN Sustainable Development Solutions Network (UN SDSN)",
+    "mods": "Adnan Nawaz - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "18:00",
+    "event": "#ADF2025 PANEL / From Vision to Action: Strengthening the OIC",
+    "location": "AMPHI",
+    "description": "The Organisation of Islamic Cooperation (OIC), with its mission to promote peace and stability, facilitate cooperation, and support the economic-social development of member states, plays a pivotal role in the shifting world order. Over the years, it has evolved into a more complex institution, with its agenda increasingly being shaped by a wider range of emerging issues. This panel assesses the OIC’s evolving role in global governance, examining its institutional challenges, reform efforts, and capacity to address contemporary global crises, aiming to enhance the Organization’s effectiveness in a fragmented world. ",
+    "languages": "Arabic,French,English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Mamadou Tangara - Minister of Foreign Affairs, International Cooperation and Gambians Abroad, Republic of the Gambia|Yousef Al Doubaey - Assistant Secretary General, Organisation of Islamic Cooperation (OIC)|Muhittin Ataman - Professor, Social Sciences University of Ankara",
+    "mods": "Jaffar Hasnain - TRT World"
+  },
+  {
+    "date": "2025-04-11T00:00:00",
+    "time": "18:00",
+    "event": "#ADF2025 PANEL / Humanitarian Response to Complex Crises",
+    "location": "THEATER",
+    "description": "Rising conflicts and complex crises continue to overwhelm global humanitarian systems, straining resources and response efforts. These crises, often interconnected with factors like socio-economic instabilities, create significant challenges for aid mechanisms. People living in conflict regions become dependent on humanitarian aid for unsustainably long periods, while complex crises driven by climate change, natural disasters, and irregular migration amplify the negative effects of conflicts. This panel examines the multifaceted drivers of humanitarian emergencies, focusing on innovative strategies for coordination and response. It explores actionable solutions aimed at reducing the humanitarian burden and ensuring long-term, sustainable relief.",
+    "languages": "English,Arabic",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/110-321fac39-d0c4-45ac-a936-fd3c4d4b61df-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/110-feab0f76-e17e-443a-8a38-6a437a483d67-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Akif Çağatay Kılıç - Chief Advisor to the President on Foreign Policy and Security, Republic of Türkiye|Ali Youssef Ahmed Al Sharif - Minister of Foreign Affairs, Republic of the Sudan|Jagan Chapagain - Secretary General, IFRC|Tamara Alrifai - Director of External Relations and Communications, UNRWA",
+    "mods": "Andrew Hopkins - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Syria: Reconstructing and Reconciling the Country ",
+    "location": "360",
+    "description": "Now Syria is in a new era that presents the Syrian people with a historic opportunity to determine their own fate and work towards a stable and peaceful future. However, the road ahead is not without challenges. Addressing security concerns, reconciliation of the society, meeting humanitarian needs, and reconstructing infrastructure and economy are significant tasks. Understanding these dynamics is essential for regional and international stability in an increasingly fragmented world. This panel seeks to examine the evolving situation in Syria, exploring the diplomatic efforts aimed at restoring stability and reconstruction. ",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": "Ammar Kahf - Executive Director, OMRAN Center for Stratejic Studies",
+    "speakers": "Nuh Yılmaz - Deputy Minister of Foreign Affairs, Republic of Türkiye|Carl Skau - Deputy Executive Director and Chief Operating Officer, United Nations World Food Programme (WFP)|Geir O. Pedersen - Special Envoy of the UN  Secretary-General for Syria, United Nations Office at Geneva|Jeffrey Sachs - President, UN Sustainable Development Solutions Network (UN SDSN)",
+    "mods": "Wadah Khanfar - President, Al Sharq Forum"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / What Role for the Global South in Effective Multilateralism?",
+    "location": "THEATER",
+    "description": "The existing international governance mechanisms are unable to address global challenges while calls for multilateralism are growing louder. On platforms like the G20, BRICS, and the UN, the Global South is increasingly raising its concerns for a fairer world and more balanced representation. This panel seeks to examine the role of the Global South in enhancing and reshaping multilateralism in a fragmented world. By exploring the strategies and contributions of the Global South, this discussion aims to understand how its collective action can foster more inclusive and equitable global governance.",
+    "languages": "English,French",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/60-de4bc22e-61aa-44b4-9456-1b26287c99c7-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/60-b4fe8f7e-ee18-4874-b129-10e2d7bd8ecf-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Mulambo Hamakuni Haimbe - Minister of Foreign Affairs and International Cooperation, Republic of Zambia|Miguel Ángel Moratinos - High Representative for the United Nations Alliance of Civilizations, United Nations|Thandi Moraka - Deputy Minister of International Relations and Cooperation, Republic of South Africa|Henry Huiyao Wang - Co Founder and President of Center for China and Globalization (CCG), Former Counselor to China State Council|Mehmet Akif Kireçci - Dean, School of Political Science",
+    "mods": "Reagan Desvignes - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Regional Ownership for a Prosperous Future in the Balkans",
+    "location": "ANTALYA",
+    "description": "The Balkans, a region enriched by diversity and shared history, presents significant opportunities for deepening regional cooperation. However, the complex landscape, characterized by political rigidities and unresolved economic predicaments, continues to challenge integration efforts. This panel seeks to examine the current dynamics of change affecting regional cooperation and a common prosperous future in the Balkans. By highlighting the importance of collective ownership of the regional problems and shared goals, the session aims to prompt collaborative endeavors to ensure the long-term success of the Balkans as a stable and interconnected region. ",
+    "languages": "English",
+    "sponsors": [],
+    "responder": "Mehmet Uğur Ekinci - Assistant Professor, ASBÜ",
+    "speakers": "Ervin Ibrahimović - Deputy Prime Minister for International Relations and Minister of Foreign Affairs, Montenegro|Elmedin Konaković - Minister of Foreign Affairs, Bosnia and Herzegovina|Marko Đurić - Minister of Foreign Affairs, Republic of Serbia|Timcho Mucunski - Minister of Foreign Affairs and Foreign Trade, Republic of North Macedonia|Mehmet Kemal Bozay - Deputy Minister of Foreign Affairs, Republic of Türkiye",
+    "mods": "Amer Kapetanović - Secretary General, Regional Cooperation Council (RCC)"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Critical Raw Materials in the Age of Competition",
+    "location": "PATARA",
+    "description": "Critical raw materials (CRMs), essential for various industries ranging from clean energy technologies to defense and space exploration, are at the center of contemporary geopolitical and economic challenges. As demand surges, supply vulnerabilities and rising competition have highlighted the need to secure access to these resources. Strategic partnerships, multilateral platforms, bilateral agreements, and regional alliances are necessary to mitigate supply risks and ensure long-term sustainability. This panel seeks to address the competition for CRMs, by emphasizing strategic partnerships, international cooperation, and policy innovations for a more secure and equitable framework for CRM governance in a fragmented world.",
+    "languages": "Spanish,French,English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Phenyo Butale - Minister of International Relations, Republic of Botswana|Yván Eduardo Gil Pinto - Minister of Foreign Affairs, Bolivarian Republic of Venezuela|A. Berris Ekinci - Deputy Minister of Foreign Affairs, Republic of Türkiye",
+    "mods": "Isobel Ewing - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:00",
+    "event": "#ADF2025 ROUND / Rising Role of Africa in World Politics ",
+    "location": "ROUND",
+    "description": "With its youthful and vibrant population, abundant resources and economic potential, Africa is emerging as a pivotal player in global politics. African nations are gaining influence in international organizations and strengthening ties with global powers. As Africa’s role in world politics expands, understanding its evolving position within the fragmented world order is essential for addressing global challenges. This panel explores Africa’s rising influence, its engagement with global governance structures, and the opportunities and challenges shaping its future on the international stage.",
+    "languages": "English,French",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Léon Kacou Adom - Minister of Foreign Affairs, African Integration and Ivorians Abroad, Republic of Côte d’Ivoire|Mahmoud Thabit Kombo - Minister for Foreign Affairs and East African Cooperation, United Republic of Tanzania|Maria Manuela Dos Santos Lucas - Minister of Foreign Affairs and Cooperation, Republic of Mozambique|Samuel Okudzeto Ablakwa - Minister of Foreign Affairs, Republic of Ghana|Sara Beysolow Nyanti - Minister of Foreign Affairs, Republic of Liberia|Olivier Jean Patrick Nduhungirehe - Minister of Foreign Affairs and International Cooperation, Rwanda|Olushegun Adjadi Bakari - Minister of Foreign Affairs, Republic of Benin|Mehmet Özkan - Professor, Turkish National Defence University",
+    "mods": "Brenda Czeda - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:00",
+    "event": "#ADF2025 TALKS: Çağatay Özdemir - Vice Director, Directorate of Communications",
+    "location": "BELEK",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Çağatay Özdemir - Vice Director, Directorate of Communications",
+    "mods": "Karen Freberg - Professor, University of Louisville"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / European Security @ a Critical Juncture",
+    "location": "360",
+    "description": "<p><span style=\"color: #2c3e50; font-family: arial, helvetica, sans-serif; font-size: 16px; text-align: justify; background-color: #ecf0f1;\">2025 marks the 50th anniversary of the Helsinki Final Act, that laid the foundation for the European security architecture.&nbsp; It is also a critical year for the European security at large, depending also on how and when a ceasefire can be reached in Ukraine. NATO is the bedrock for European security and indispensable Transatlantic link. The OSCE seems to have subsided the crisis it has faced with recent developments. The EU has just released a White Paper on security and defence. How to address the erosion of European conventional arms control architecture also remains to be answered. The 50th Anniversary can be utilized for reflections on European security in all its aspects.</span></p>",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Andrii Sybiha - Minister of Foreign Affairs, Ukraine|Gordan Grlić Radman - Minister of Foreign and European Affairs, Republic of Croatia|Mehmet Kemal Bozay - Deputy Minister of Foreign Affairs, Republic of Türkiye|Stephen Doughty - Minister of State, Foreign, Commonwealth and Development Office, the UK|Outi Holopainen - Under-Secretary of State for Foreign and Security Policy, Republic of Finland|Javier Colomina Piriz - Deputy Assistant SG for Political Affairs and Security Policy and Special Representative for the Southern Neighbourhood, NATO",
+    "mods": "Alican Ayanlar - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / How to Feed the Future: Addressing Global Food Insecurity",
+    "location": "ANTALYA",
+    "description": "The international community is committed to achieving Zero Hunger, as stipulated in the 2030 Agenda for Sustainable Development. However, ongoing conflicts, economic shocks, and climate change have made this goal increasingly difficult to attain, positioning food insecurity as one of the foremost challenges in today’s fragmented world. Addressing these challenges requires coordinated international action and solidarity. This panel aims to explore the structural drivers of food insecurity and examine the role of diplomacy and global cooperation in forging sustainable solutions.",
+    "languages": "French,English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Morissanda Kouyate - Minister of Foreign Affairs, African Integration and Guineans Living Abroad, Republic of Guinea|Retno Marsudi - Special Envoy of Secretary General of United Nations on Water, United Nations|Berik Aryn - Director General, The Islamic Organization for Food Security  (IOFS)",
+    "mods": "Jaffar Hasnain - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / Organisation of Turkic States: A Unique Cooperation Model",
+    "location": "PATARA",
+    "description": "The Organisation of Turkic States (OTS) has become the flagship cooperation platform for the Turkic World in areas, such as trade, energy, finance, connectivity, tourism, education and culture. With a strong political commitment to deepening cooperation based on common identity and regional ownership, the OTS has evolved from a “cooperation initiative” into a “full-fledged international organization.” This panel explores the OTS's evolving role in shaping the geopolitical landscape, focusing on its potential as a unique cooperation model and examining how its initiatives can address regional and global challenges.",
+    "languages": "Russian,English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Binali Yıldırım - Chairman, Council of Elders of the Organization of Turkic States|Elchin Amirbayov - Representative of the President of the Republic of Azerbaijan on Special Assignments, Republic of Azerbaijan|Marat Karabayev - Minister of Transportation, Republic of Kazakhstan|Sodyq S. Safoev - First Deputy Chairman of the Senate of The Oliy Majlis, Republic of Uzbekistan|Kubanychbek Omuraliev - Secretary General, Organization of Turkic States|Asein Isaev - First Deputy Minister of Foreign Affairs, Special Representative of the President, Kyrgyz Republic",
+    "mods": "Hasan Ali Karasar - Rector President, Kapadokya University"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 HIGH LEVEL SESSION : Building the future in a Fragmented World: Transformative Power Of Education",
+    "location": "AMPHI",
+    "description": "In the face profound challenges in our world, education is one of the most effective ways to build more resilient societies and prepare new generations for a just, inclusive, and peace-driven future. Indeed, nearly all 17 goals outlined in the United Nations’ 2030 Agenda for Sustainable Development are linked to education. While the education of millions of children is disrupted due to ongoing conflicts, economic and political crises, girls, refugees and those living in fragile regions, especially girls, and rural areas are disproportionately affected by this gap. In this session, organized in collaboration with the Turkish Maarif Foundation, the opening address will be delivered by H.E. First Lady Emine Erdoğan. During the panel, speakers are expected to address the transformative power of education through components such as quality education, access to education, sustainability, social justice, technology, and digitalization. ",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Emine Erdoğan - First Lady of the Republic of Türkiye|Yusuf Tekin - Minister of National Education, Republic of Türkiye|Maryam Nawaz Sharif - Chief Minister of Punjab, Islamic Republic of Pakistan|Mahmut M. Özdil - The President of the Turkish Maarif Foundation|Jeffrey Sachs - President, UN Sustainable Development Solutions Network (UN SDSN)|Pia Rebello Britto - Global Director, Education and Adolescent Development Solutions Network, UNICEF",
+    "mods": "Maria Ramos - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "12:00",
+    "event": "#ADF2025 PANEL / Challenges and Opportunities for Regional Cooperation in the South Caucasus",
+    "location": "THEATER",
+    "description": "The South Caucasus faces a historic opportunity for stability following recent developments, including the advancements in the peace process between Azerbaijan and Armenia and the ongoing normalization efforts between Türkiye and Armenia. These efforts, combined with Georgia’s increasing role in regional cooperation, present significant prospects for the region’s future. This panel examines the dynamics of the South Caucasus, exploring both the opportunities and obstacles for regional cooperation and the path toward sustainable, inclusive development in a fragmented world.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": "Nigar Göksel - Turkiye Director, International Crisis Group",
+    "speakers": "Ararat Mirzoyan - Minister of Foreign Affairs, Republic of Armenia|Jeyhun Bayramov - Minister of Foreign Affairs, Republic of Azerbaijan|Maka Botchorishvili - Minister of Foreign Affairs, Georgia",
+    "mods": "Auskar Surbakti - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025PANEL / Climate Diplomacy and Energy Security in the New Era",
+    "location": "AMPHI",
+    "description": "This panel examines the critical role of climate diplomacy in navigating the global energy transition amidst evolving geopolitical and economic dynamics. Building on the outcomes of COP29 in Baku and ahead of COP30 in Belém, the discussion will provide an important opportunity to discuss strategies for integrating energy transition into climate diplomacy, to understand the means to conduct effective climate diplomacy and to develop strategic perspectives for the future",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Murat Kurum - Minister of Environment, Urbanization and Climate Change, Republic of Türkiye|Fatih Birol - Executive Director, International Energy Agency (IEA)|Mukhtar Babayev - Representative of the President of the Republic of Azerbaijan on Climate Issues, COP29 President, Republic of Azerbaijan|Selwin Hart - Special Adviser to the UN Secretary General on Climate Action and Just Transition, United Nations",
+    "mods": "Reagan Desvignes - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025 TALKS: Sergey Lavrov - Minister of Foreign Affairs, Russian Federation",
+    "location": "PATARA",
+    "description": null,
+    "languages": "English,Russian",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Sergey Lavrov - Minister of Foreign Affairs, Russian Federation",
+    "mods": "Alican Ayanlar - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025 PANEL / Rethinking the Middle East and North Africa at the Time of Shifting Realities",
+    "location": "360",
+    "description": "The world is undergoing profound transformations, with political, economic, and social shifts reshaping global dynamics. These changes are particularly evident in the Middle East and North Africa (MENA), where overlapping crises, instability, and evolving conflicts continue to redefine the region’s trajectory and question the ability of the international rules-based system to respond to these crisis and uphold international law. This panel examines these developments, exploring the complex forces driving change in MENA and their broader implications for regional and global stability in an increasingly fragmented world.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Mohamed Ali Nafti - Minister of Foreign Affairs, Migration and Tunisians Abroad, Republic of Tunisia|Nuh Yılmaz - Deputy Minister of Foreign Affairs, Republic of Türkiye|Luigi di Maio - EU Special Representative for the Gulf Region, European External Action Service|Ahmed Salman Shaikh - CEO, Founder, The Shaikh Group",
+    "mods": "Kılıç Buğra Kanat - Director, Seta Washington DC"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025 PANEL / Black Sea Security from the Perspective of Littoral Allies ",
+    "location": "ANTALYA",
+    "description": "The strategic importance of the Black Sea has been highlighted once again following the Russia-Ukraine war. This panel will explore the crucial role played by Black Sea littoral Allies — Türkiye, Romania, and Bulgaria, for Black Sea security and stability. It will also highlight the role of the MCM Black Sea Task Group, established by Türkiye, Romania, and Bulgaria, primarily to address the threat of drifting mines, reflecting the importance of regional ownership.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Emil Hurezeanu - Minister of Foreign Affairs, Romania|Georg Georgiev - Minister of Foreign Affairs, Republic of Bulgaria|Zeki Levent Gümrükçü - Deputy Minister of Foreign Affairs, Republic of Türkiye",
+    "mods": "George Adrian Scutaru - CEO, New Strategy Center (NSC), Romania"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025 PANEL / Regional Organizations in Conflict Resolution",
+    "location": "BELEK",
+    "description": "Regional organizations play a vital role in promoting peace, stability, and cooperation. As the dynamics of conflict change, the strategies employed by these organizations are also evolving. This panel highlights the role of regional organizations in promoting peace and conflict resolution amid complex global challenges. It explores lessons learned, best practices, and pragmatic strategies to strengthen regional peace efforts. By sharing experiences and provoking new ideas, the panel seeks concrete insights to adapt to current conflict dynamics and deepen collaboration to advance effective preventive diplomacy and peace initiatives.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Omar Alieu Touray - President of the Commission of the Economic Community of West African States  (ECOWAS)|Talha Köse - President, National Intelligence Academy",
+    "mods": "Esra Çuhadar - Associate Professor, Bilkent University"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "13:30",
+    "event": "#ADF2025 ROUND / Digital Competition in Transforming Markets ",
+    "location": "ROUND",
+    "description": "Digital technologies are increasingly shaping industries, services, and global trade dynamics, redefining competition and market structures. As digitalization is primarily driven by private companies, it raises questions about regulatory oversight, equitable competition, and the role of national governments in shaping digital markets. This panel seeks to examine the changing dynamics of digital competition in a fragmented world. By exploring the intersection of regulation, market transformation, and global economic governance, it aims to provide insights into digital economy and its broader impact on international trade and economic stability.",
+    "languages": "English",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/100-a5df61f9-61e4-41b2-a42b-eee3674dd9b8-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/100-f1bebdbc-f933-485f-9ac1-89db0ffa602c-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "M. Rifat Hisarcıklıoğlu - President, The UnIon of Chambers and CommodIty Exchanges of TÜRKİYE (TOBB), Ortak Türk Ticaret ve Sanayi Odası (TTSO)|Isiaka Abdulqadir Imam - Ambassador, Secretary General, D8 Organization for Economic Cooperation|Salim Arda Ermut - CEO and Board Member, Türkiye Wealth Fund|Atsuko Hirose - Acting Secretary General, Energy Charter|Andreas Schaal - Director of OECD Global Relations, Sherpa to the G7, the G20 and APEC, OECD|Khush Choksy - Senior Vice President, U.S. Chamber of Commerce|Michael Schumann - Chairman of the Board, BWA Global Economic Network|Emma Edhem - Chairman, Turkish British Chamber of Commerce and Industry (TBCCI)",
+    "mods": "Isobel Ewing - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "15:00",
+    "event": "#ADF2025 PANEL / No Sustainability Without Women",
+    "location": "360",
+    "description": "Sustainable development cannot be achieved without the meaningful inclusion of women. As half of the world’s population, women’s participation in economic, social, and political life is essential for lasting prosperity, institutional strength, and global stability. In a fragmented world facing complex challenges, women’s empowerment is not just a goal but a necessity for a more just, resilient, and sustainable future. This panel examines how empowering women strengthens households, national development, and international cooperation, offering solutions to promote participatory frameworks for more effective, democratic relations within and among nations.",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Zehra Zümrüt Selçuk - Director General, Statistical, Economic and Social Research and Training Center for Islamic Countries (SESRIC)|Ivana Živković - Assistant Administrator of UNDP and Director of the Regional Bureau for Europe and the CIS|Mekfoula Agatt - Advisor to the Prime Minister, Islamic Republic of Mauritania",
+    "mods": "Selver Şahin Buldanlıoğlu - Professor, Boğaziçi University"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "15:00",
+    "event": "#ADF2025 PANEL / Forced Displacement and International Responsibility",
+    "location": "THEATER",
+    "description": "The number of forcibly displaced individuals is steadily increasing due to political instability, armed conflicts, violence and economic hardships world-wide, which have a direct impact on host countries and regions, leading to migration-related challenges. International responsibility sharing is increasingly critical in this regard, yet existing efforts remain inadequate, leaving some regions unsupported. This panel addresses the pressing challenges of forced displacement and discusses pathways for fair and effective burden-sharing among local, national, and international actors.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Md. Touhid Hossain - Advisor, People's Republic of Bangladesh|Michael Spindelegger - Director General, International Centre for Migration Policy Development (ICMPD)|Murat Yeşiltaş - Director of Foreign Policy Research, Foundation for Political, Economic and Social Research (SETA)",
+    "mods": "Enda Brady - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "15:00",
+    "event": "#ADF2025 PANEL / Sahel: The Future of Regional Integration",
+    "location": "AMPHI",
+    "description": "The Sahel region faces escalating security challenges emanating from the inter-linked effects of political, economic, social difficulties, and terrorist attacks. Despite the presence of regional mechanisms, new initiatives such as the Confederation of Sahel States are reshaping regional integration efforts. If supported by wise, regionally driven and internationally backed policies, the Sahel’s human capital, natural resources and renewable energy potential offer opportunities for the future of the region. This panel examines the evolving political and security landscape, the potential of African-led mediation, and the role of regional cooperation in fostering stability.",
+    "languages": "English,French,Arabic",
+    "sponsors": [],
+    "responder": "Mehmet Köse - President, Africa Foundation",
+    "speakers": "Abdoulaye Diop - Minister of Foreign Affairs and International Cooperation, Republic of Mali|Bakary Yaou Sangaré - Minister of Foreign Affairs, Cooperation and Nigerians Abroad, Republic of the Niger|Karamoko Jean Marie Traoré - Minister of Foreign Affairs, Regional Cooperation and Burkinabes Abroad, Republic of Burkina Faso",
+    "mods": "Brenda Czeda - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "15:00",
+    "event": "#ADF2025 TALKS: Okay Memiş - Secretary General, National Security Council",
+    "location": "PATARA",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Okay Memiş - Secretary General, National Security Council",
+    "mods": "Yusuf Erim - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "15:30",
+    "event": "#ADF2025 ROUND/ Regional Perspectives from LAC on Global Economic Partnerships",
+    "location": "ROUND",
+    "description": "The role of the Latin America and the Caribbean (LAC) region in the international system becomes increasingly complex due to global geopolitical and economic shifts. The EU is strengthening its partnerships with LAC through investment, trade, and sustainable development. China is increasing its influence via infrastructure projects and trade diversification while the United States continues to shape trade, migration, and regional cooperation. This panel explores the evolving dynamics of LAC’s global economic partnerships, examining how the LAC region can navigate the complexities of a fragmented world to foster sustainable and inclusive growth.",
+    "languages": "English,Spanish",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/101-3c4206b1-9f89-407d-8d57-19c51368df4b-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/101-db112ece-300a-4e57-ad82-b6477baf6704-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "Denzil Llewellyn Douglas - Minister of Foreign Affairs, International Trade, Industry, Commerce and Consumer Affairs, Economic Development and Investment, The Federation of St. Kitts and Nevis|Noemi Espinoza Madrid - Secretary-General, Association of Caribbean States|Carlos Guevara Mann - Vice Minister of Foreign Affairs, Republic of Panama|Julio Eduardo Orozco Pérez - Vice Minister of Foreign Affairs, Republic of Guatemala|Reha Denemeç - Board Member, Foreign Economic Relations Board (DEİK)|Héctor Cárdenas - President, Mexican Council on Foreign Relations (COMEXI)",
+    "mods": "Alexánder López Ramírez - Director for International Affairs, CLAD"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "16:30",
+    "event": "#ADF2025 PANEL / The Role of Culture in Today's World: Unifying or Dividing?",
+    "location": "THEATER",
+    "description": "Individually or collectively, culture is one of the essential aspects of our lives. It shapes the way a group, a community or a nation coexist. While culture fosters a strong sense of belonging, it also creates divisions. This panel explores how culture can both unify and divide in an era of increasing global connectivity and fragmentation. By addressing these issues, the discussion aims to contribute to a deeper understanding of cultural challenges in our fragmented world.",
+    "languages": "English,Russian",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Kairat Sarybay - Secretary General, Conference on Interaction and Confidence Building Measures in Asia (CICA)|Nurlan Yermekbayev - Secretary General, Shanghai Cooperation Organization|Shahin Mustafayev - President, Turkic Academy|Sultan Raev - Secretary General, International Organization of Turkic Culture (TURKSOY)|Saeed Khatibzadeh - Deputy Minister of Foreign Affairs, President of the Institute for Political and  International Studies (IPIS) , Islamic Repuclic of Iran|Maria Luisa Fantappiè - Head of the Mediterranean, Middle East and Africa Programme|Tarek Osman - Senior Political Counsellor for Southern and Eastern Mediterranean, European Bank for Reconstruction and Development (EBRD)",
+    "mods": "Adnan Nawaz - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "16:30",
+    "event": "#ADF2025 PRESENTATION: Global Challenges and Outlook for Türkiye",
+    "location": "AMPHI",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Mehmet Şimşek - Minister of Treasury and Finance, Republic of Türkiye",
+    "mods": ""
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "16:30",
+    "event": "#ADF2025 PANEL / ASEAN's Evolving Role in Its Region and Beyond",
+    "location": "ANTALYA",
+    "description": "ASEAN's future role in the Asia-Pacific revolves around promoting stability, economic integration, and multilateralism. By leveraging frameworks like the AEC and RCEP, ASEAN can influence shifting regional and global dynamics. Deepening cooperation with organizations such as the OTS, ECO, and BRICS requires a balanced approach, emphasizing both political and economic ties. Enhancing ASEAN’s contributions to global challenges requires its proactive engagement with partners, focusing on sustainable development and crisis response, thereby strengthening ASEAN’s position. This panel seeks to analyze the dynamics shaping ASEAN’s evolving role and explore strategies for overcoming current challenge.",
+    "languages": "English",
+    "sponsors": [
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/53-3b36a1d0-464e-4558-b38a-29311686a89e-Sponsor.png",
+      "https://virtualmagix.b-cdn.net/adf2025program/Sponsors/53-b4747782-3174-498b-8b72-b8bc10376bc9-Sponsor.png"
+    ],
+    "responder": null,
+    "speakers": "A. Berris Ekinci - Deputy Minister of Foreign Affairs, Republic of Türkiye|Mohamad bin Alamin - Deputy Minister of Foreign Affairs, Malaysia|Hatice Çelik - Head of Asian Studies Department, Social Sciences University of Ankara",
+    "mods": "M. Faiz Abdullah - Chairman, Institute of Strategic and International Studies (ISIS), Malaysia"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "17:00",
+    "event": "#ADF2025 TALKS: Hassan Sheikh Mohamud - President, Federal Republic of Somalia",
+    "location": "PATARA",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "#ADF2025 TALKS: Hassan Sheikh Mohamud - President, Federal Republic of Somalia",
+    "mods": "Alican Ayanlar - TRT World"
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "17:30",
+    "event": "RECEPTION",
+    "location": "ADF LOUNGE",
+    "description": null,
+    "languages": "",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "",
+    "mods": ""
+  },
+  {
+    "date": "2025-04-12T00:00:00",
+    "time": "18:00",
+    "event": "CULTURAL EVENT: PERFORMANCE BY ANTALYA STATE SYMPHONY ORCHESTRA ",
+    "location": "PLENARY",
+    "description": null,
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "",
+    "mods": "Andrea Sanke - TRT World"
+  },
+  {
+    "date": "2025-04-13T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Confronting Discrimination and Racism in the 21st Century",
+    "location": "360",
+    "description": "In the 21st century, societies face a critical test: confronting discrimination and racism in all its historical, structural and contemporary dimensions. While democratic societies are built on principles of participation, representation, and human dignity, the rise of political movements leveraging exclusionary, discriminatory and racist rhetoric challenges these foundations. Should the protection of freedoms prevail over the need to counter racism? The panel explores the complex interplay between discrimination, racism, and legal frameworks, questioning whether universally recognized rights and values can truly endure when used to justify exclusion and dehumanization in an increasingly fragmented world.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Evren Dağdelen Akgün - Personal Representative of CiO on Combating Intolerance and Discrimination against Muslims, OSCE|Mehmet Paçacı - Secretary General's Special Envoy on Combating Islamophobia, Organization of Islamic Cooperation (OIC)|Marion Lalisse - Coordinator on combatting anti Muslim hatred, European Commission|Salman Sayyid - Professor, Leeds Univesity|Şener Aktürk - Professor, Koç University",
+    "mods": "Alican Ayanlar - TRT World"
+  },
+  {
+    "date": "2025-04-13T00:00:00",
+    "time": "10:00",
+    "event": "#ADF2025 PANEL / Connecting Africa: A Prospect for Continental Integration",
+    "location": "AMPHI",
+    "description": "Regional integration is a key development priority for Africa, as removing barriers will allow African countries to address common challenges collectively, accelerating continental transformation. The African Continental Free Trade Area (AfCFTA) plays a pivotal role in creating a single market and enabling the free movement of people. Enhancing intra-African connectivity through improved transportation, infrastructure and digital means is crucial for Africa's growth and prosperity. This panel explores how these efforts, supported by AfCFTA, can foster sustainable development, address regional challenges, and contribute to a more interconnected Africa.",
+    "languages": "English,French",
+    "sponsors": [],
+    "responder": "Kaan Devecioğlu - Coordinator for North Africa, ORSAM",
+    "speakers": "Jeje Abubakhar Odongo - Minister of Foreign Affairs, Republic of Uganda|Wamkele Mene - Secretary-General, African Continental Free Trade Area (AfCFTA)|Elem Eyrice Tepeciklioğlu - Professor, Social Sciences University of Ankara",
+    "mods": "Andrew Hopkins - TRT World"
+  },
+  {
+    "date": "2025-04-13T00:00:00",
+    "time": "11:00",
+    "event": "#ADF2025 PANEL / Empowering Youth for Global Impact in a Digitalized World",
+    "location": "PATARA",
+    "description": "In an era defined by rapid technological advancements and increasing global connectivity, digital diplomacy has emerged as a transformative force in international relations. The role of youth in this evolving landscape is not only about participation but also about reshaping the norms and strategies of diplomacy itself. Organized in cooperation with the Islamic Cooperation Youth Forum (ICYF), this panel seeks to explore how digital diplomacy can empower young leaders to bridge geopolitical divides, counter misinformation, and engage in international affairs more effectively.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Taha Ayhan - President, Islamic Cooperation Youth Forum (ICYF)|Loubna El Hassouni - Board Member, Islamic Coorperation Youth Forum|Akerke Iskanderova - Islamic Coorperation Youth Forum Member Representing Kazakhstan",
+    "mods": "Rasul Omarov - Director General, Islamic Coorperation Youth Forum"
+  },
+  {
+    "date": "2025-04-13T00:00:00",
+    "time": "11:30",
+    "event": "#ADF2025 PANEL / Strategic Foresight as a Tool of Diplomacy",
+    "location": "360",
+    "description": "In a rapidly changing world where political and economic disruptions occur simultaneously, strategic foresight is essential for preparing for future challenges. This approach helps identify trends and uncertainties that could drive systemic change. Governments and international organizations have increasingly recognized the value of strategic foresight, particularly in light of recent geopolitical events. This panel explores how strategic foresight can inform and shape resilient, future-oriented policies and strategies in foreign policy.",
+    "languages": "English",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "Sundeep Waslekar - President, Strategic Foresight Group (SFG)|Özcan Sarıtaş - Professor,\nRochester Institute of Technology|Riel Miller - Former Head of Foresight and Futures Literacy, UNESCO",
+    "mods": "Engin Sune - Associate Professor, Hacettepe University"
+  },
+  {
+    "date": "2025-04-13T00:00:00",
+    "time": "12:30",
+    "event": "PRESS CONFERENCE BY HAKAN FİDAN, MINISTER OF FOREIGN AFFAIRS OF THE REPUBLIC OF TÜRKİYE (PRESS MEMBERS WITH BADGES ONLY)",
+    "location": "THEATER",
+    "description": "(PRESS MEMBERS WITH BADGES ONLY)",
+    "languages": "English,Arabic",
+    "sponsors": [],
+    "responder": null,
+    "speakers": "",
+    "mods": ""
+  }
+]
+
+        // DOM elements
+        const eventsList = document.getElementById('eventsList');
+        const searchInput = document.getElementById('searchInput');
+        const dateFilter = document.getElementById('dateFilter');
+
+        // Setup date filter
+        function setupDateFilter() {
+            const dates = [...new Set(events.map(event => event.date))];
+            dates.sort().forEach(date => {
+                const option = document.createElement('option');
+                option.value = date;
+                const eventDate = new Date(date);
+                const culture = 'en-US';
+                option.textContent = `${eventDate.getDate()} ${eventDate.toLocaleString(culture, { month: 'long' })} ${eventDate.getFullYear()}`;
+                dateFilter.appendChild(option);
+            });
+        }
+
+        // Setup location filter
+        function setupLocationFilter() {
+            const locations = [...new Set(events.map(event => event.location))];
+            const locationFilter = document.getElementById('locationFilter');
+
+            locations.sort().forEach(location => {
+                const option = document.createElement('option');
+                option.value = location;
+                option.textContent = location;
+                locationFilter.appendChild(option);
+            });
+        }
+
+        // Display events
+        function displayEvents(filteredEvents = events) {
+            eventsList.innerHTML = '';
+            filteredEvents.forEach(event => {
+                const eventRow = document.createElement('div');
+                eventRow.className = 'event-row';
+
+                const eventDate = new Date(event.date);
+                const culture = 'en-US';
+
+                const formattedDate = `${eventDate.getDate()} ${eventDate.toLocaleString(culture, { month: 'long' })} ${eventDate.getFullYear()}`;
+
+                const dayColorClass = `day-${eventDate.getDate()}`;
+                const dateTimeBadge = `<span class="status-badge time-badge ${dayColorClass}">${formattedDate}<br><time>${event.time}</time></span>`;
+                const statusBadge = event.status ?
+                    `<span class="status-badge ${event.status.type}">${event.status.label}</span>` : '';
+
+                eventRow.innerHTML = `
+                <div class="event-cell">
+                    <div class="badges-container">
+                        ${dateTimeBadge}
+                    </div>
+                </div>
+                <div class="event-cell">
+                    <div class="event-title-container">
+                        <span class="event-title">${event.event}</span>
+                        ${statusBadge}
+                    </div>
+                </div>
+                <div class="event-cell">${event.location}</div>
+            `;
+
+                // Add click event to show modal
+                eventRow.addEventListener('click', () => showEventDetails(event));
+
+                eventsList.appendChild(eventRow);
+            });
+        }
+
+        // Filter events
+        function filterEvents() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedDate = dateFilter.value;
+            const selectedLocation = document.getElementById('locationFilter').value;
+
+            let filteredEvents = events;
+
+            if (selectedDate !== 'all') {
+                filteredEvents = filteredEvents.filter(event => event.date === selectedDate);
+            }
+
+            if (selectedLocation !== 'all') {
+                filteredEvents = filteredEvents.filter(event => event.location === selectedLocation);
+            }
+
+            if (searchTerm) {
+                filteredEvents = filteredEvents.filter(event =>
+                    event.event.toLowerCase().includes(searchTerm) ||
+                    event.location.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            displayEvents(filteredEvents);
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', filterEvents);
+        dateFilter.addEventListener('change', filterEvents);
+        document.getElementById('locationFilter').addEventListener('change', filterEvents);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setupDateFilter();
+            setupLocationFilter();
+            displayEvents();
+
+            // Header'lara click event'lerini ekle
+            const headers = document.querySelectorAll('.header-cell');
+            headers.forEach(header => {
+                const column = header.dataset.column;
+                if (column) {
+                    header.addEventListener('click', () => sortEvents(column));
+                }
+            });
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('eventModal');
+        const closeModal = document.querySelector('.close-modal');
+
+        function showEventDetails(event) {
+            const eventDate = new Date(event.date);
+            const culture = 'en-US';
+            const formattedDate = `${eventDate.getDate()} ${eventDate.toLocaleString(culture, { month: 'long' })} ${eventDate.getFullYear()}`;
+
+            // Update status badge if exists
+            const statusBadge = document.getElementById('modalStatusBadge');
+            if (event.status) {
+                statusBadge.textContent = event.status.label;
+                statusBadge.className = `status-badge ${event.status.type}`;
+                statusBadge.style.display = 'inline-block';
+            } else {
+                statusBadge.style.display = 'none';
+            }
+
+            document.getElementById('modalTitle').textContent = event.event;
+            document.getElementById('modalDate').textContent = formattedDate;
+            document.getElementById('modalTime').textContent = event.time;
+            document.getElementById('modalLocation').textContent = event.location;
+            document.getElementById('modalDescription').innerHTML = event.description;
+            document.getElementById('modalSponsors').innerHTML = event.sponsors
+			  .map(url => `
+				<div class="logos-inner">
+				  <img src="${url.trim()}" alt="" width="80" />
+				</div>
+			  `).join('');
+
+            if (event.sponsors.length==0) {
+                document.getElementById('sponsor-out').style.display = 'none';
+            }
+            else {
+                document.getElementById('sponsor-out').style.display = 'block';
+            }
+
+            if (event.responder === null || event.responder === '') {
+                document.getElementById('responder').style.display = 'none';
+            }
+            else {
+                document.getElementById('responder').style.display = 'flex';
+            }
+
+
+            //eski -> document.getElementById('modalParticipants').innerHTML = event.speakers;
+            const participantsContainer = document.getElementById('modalParticipants');
+            participantsContainer.innerHTML = ''; // Önce temizle
+
+            if (event.speakers) {
+                const speakersArray = event.speakers.split('|').map(s => s.trim());
+
+                const ul = document.createElement('ul');
+                ul.classList.add('dashed-list');
+
+                speakersArray.forEach(speaker => {
+                    const li = document.createElement('li');
+
+                    const parts = speaker.split(' - ');
+                    if (parts.length >= 2) {
+                        const name = parts[0].trim();
+                        const title = parts.slice(1).join(' - ').trim();
+                        li.innerHTML = `<strong>${name}</strong> - ${title}`;
+                    } else {
+                        li.innerHTML = `<strong>${speaker}</strong>`; // sadece isim varsa bold yap
+                    }
+
+                    ul.appendChild(li);
+                });
+
+                participantsContainer.appendChild(ul);
+            }
+
+            const responderContainer = document.getElementById('modalResponder');
+            responderContainer.innerHTML = ''; // Önce temizle
+            if (event.responder !== null && event.responder !== '') {
+                const ul = document.createElement('ul');
+                ul.classList.add('dashed-list');
+                    const li = document.createElement('li');
+                    const parts = event.responder.split(' - ');
+                    if (parts.length >= 2) {
+                        const name = parts[0].trim();
+                        const title = parts.slice(1).join(' - ').trim();
+                        li.innerHTML = `<strong>${name}</strong> - ${title}`;
+                    } else {
+                        li.innerHTML = `<strong>${event.responder}</strong>`; // sadece isim varsa bold yap
+                    }
+
+                ul.appendChild(li);
+                responderContainer.appendChild(ul);
+            }
+
+
+            document.getElementById('modalLanguages').innerHTML = event.languages;
+
+            //eski
+            //document.getElementById('modalModerators').innerHTML = event.mods;
+            const modsContainer = document.getElementById('modalModerators');
+            modsContainer.innerHTML = '';
+
+            if (event.mods) {
+                const modsArray = event.mods.split('|').map(s => s.trim());
+
+                modsArray.forEach(speaker => {
+                    const p = document.createElement('p');
+
+                    const parts = speaker.split(' - ');
+                    if (parts.length >= 2) {
+                        const name = parts[0].trim();
+                        const title = parts.slice(1).join(' - ').trim();
+                        p.innerHTML = `<strong>${name}</strong> - ${title}`;
+                    } else {
+                        p.textContent = speaker; // Beklenmeyen format varsa olduğu gibi
+                    }
+
+                    modsContainer.appendChild(p);
+                });
+            }
+
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal functionality
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Modify the createEventRow function to add click event
+        function createEventRow(event) {
+            const row = document.createElement('div');
+            row.className = 'event-row';
+            row.innerHTML = `
+            <div class="cell">${event.date}</div>
+            <div class="cell">${event.event}</div>
+            <div class="cell">${event.location}</div>
+        `;
+
+            // Add click event to show modal
+            row.addEventListener('click', () => showEventDetails(event));
+
+            return row;
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function (e) {
+            filterEvents();
+        });
+
+        // Date filter functionality
+        document.getElementById('dateFilter').addEventListener('change', function (e) {
+            filterEvents();
+        });
+
+        // Sıralama durumunu tutacak değişkenler
+        let sortConfig = {
+            column: null,
+            direction: 'asc'
+        };
+
+        // Sıralama fonksiyonu
+        function sortEvents(column) {
+            const currentEvents = [...events]; // Mevcut event listesinin kopyasını al
+
+            if (sortConfig.column === column) {
+                // Aynı kolona tekrar tıklandığında yönü değiştir
+                sortConfig.direction = sortConfig.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                // Yeni kolona tıklandığında varsayılan olarak artan sırala
+                sortConfig.column = column;
+                sortConfig.direction = 'asc';
+            }
+
+            currentEvents.sort((a, b) => {
+                let compareA = a[column];
+                let compareB = b[column];
+
+                // Tarihe göre sıralama için özel karşılaştırma
+                if (column === 'date') {
+                    compareA = new Date(a.date + 'T' + a.time);
+                    compareB = new Date(b.date + 'T' + b.time);
+                }
+
+                if (compareA < compareB) {
+                    return sortConfig.direction === 'asc' ? -1 : 1;
+                }
+                if (compareA > compareB) {
+                    return sortConfig.direction === 'asc' ? 1 : -1;
+                }
+                return 0;
+            });
+
+            // Sıralama ikonlarını güncelle
+            updateSortIcons();
+
+            // Sıralanmış listeyi göster
+            displayEvents(currentEvents);
+        }
+
+        // Sıralama ikonlarını güncelle
+        function updateSortIcons() {
+            const headers = document.querySelectorAll('.header-cell');
+            headers.forEach(header => {
+                const icon = header.querySelector('.sort-icon');
+                if (icon) {
+                    if (header.dataset.column === sortConfig.column) {
+                        icon.textContent = sortConfig.direction === 'asc' ? 'arrow_upward' : 'arrow_downward';
+                        icon.style.opacity = '1';
+                    } else {
+                        icon.textContent = 'arrow_upward';
+                        icon.style.opacity = '0.3';
+                    }
+                }
+            });
+        }
+    </script>
+    
+</body>
+
+</html> 

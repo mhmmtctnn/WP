@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: antaly99_db
+      MYSQL_USER: antaly99_db
+      MYSQL_PASSWORD: "Nb=[LMizU[eK"
+      MYSQL_ROOT_PASSWORD: root_password
+    volumes:
+      - ./adf/13022026_adf/antaly99_db.sql/antaly99_db.sql:/docker-entrypoint-initdb.d/init.sql
+
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:latest
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: antaly99_db
+      WORDPRESS_DB_PASSWORD: "Nb=[LMizU[eK"
+      WORDPRESS_DB_NAME: antaly99_db
+    volumes:
+      - ./adf/13022026_adf/public_html/public_html:/var/www/html
